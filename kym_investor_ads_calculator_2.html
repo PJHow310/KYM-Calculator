@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Ads Estimator – KYM Holdings Investor Relations</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a0f1a;
+  --surface: #111827;
+  --surface2: #1a2235;
+  --border: rgba(255,255,255,0.07);
+  --gold: #d4a843;
+  --gold-dim: rgba(212,168,67,0.2);
+  --gold-glow: rgba(212,168,67,0.08);
+  --teal: #38bdf8;
+  --teal-dim: rgba(56,189,248,0.15);
+  --green: #34d399;
+  --rose: #fb7185;
+  --purple: #a78bfa;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --muted2: #94a3b8;
+}
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 36px 24px 60px;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 0% 0%, rgba(212,168,67,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(56,189,248,0.05) 0%, transparent 70%);
+}
+
+/* HEADER */
+.header { max-width: 1020px; margin: 0 auto 36px; }
+.eyebrow {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+}
+.badge {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold); background: var(--gold-dim); border: 1px solid rgba(212,168,67,0.3);
+  padding: 4px 12px; border-radius: 100px;
+}
+.ticker {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--teal); background: var(--teal-dim); border: 1px solid rgba(56,189,248,0.25);
+  padding: 4px 12px; border-radius: 100px;
+}
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 3.5vw, 42px);
+  font-weight: 700; line-height: 1.15; margin-bottom: 10px; color: var(--text);
+}
+h1 em { font-style: normal; color: var(--gold); }
+.subtitle { color: var(--muted2); font-size: 13.5px; font-weight: 300; line-height: 1.65; max-width: 560px; }
+
+/* LAYOUT */
+.layout { display: grid; grid-template-columns: 380px 1fr; gap: 20px; max-width: 1020px; margin: 0 auto; align-items: start; }
+
+/* CARD */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 28px;
+}
+.card-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+}
+
+/* TOGGLE */
+.toggle-wrap { display: flex; gap: 6px; margin-bottom: 24px; background: rgba(255,255,255,0.03); border-radius: 10px; padding: 4px; }
+.toggle-btn {
+  flex: 1; padding: 8px 6px; border-radius: 7px; border: none;
+  background: transparent; color: var(--muted2); font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 500; cursor: pointer; transition: all 0.2s; text-align: center;
+}
+.toggle-btn.active { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(212,168,67,0.25); }
+
+/* BUDGET */
+.budget-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.budget-tag { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.budget-num { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; color: var(--gold); }
+.budget-num sub { font-size: 13px; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 400; margin-left: 3px; vertical-align: baseline; }
+
+input[type=range] {
+  -webkit-appearance: none; width: 100%; height: 3px; border-radius: 100px; outline: none; cursor: pointer;
+  background: linear-gradient(to right, var(--gold) 0%, var(--gold) var(--pct,0%), rgba(255,255,255,0.08) var(--pct,0%), rgba(255,255,255,0.08) 100%);
+  margin-bottom: 6px;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 17px; height: 17px; border-radius: 50%;
+  background: var(--gold); border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--gold); cursor: pointer;
+}
+.ticks { display: flex; justify-content: space-between; }
+.ticks span { font-size: 9.5px; color: var(--muted); }
+
+.divider { height: 1px; background: var(--border); margin: 22px 0; }
+
+/* BENCHMARKS */
+.bench-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.bench-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bench-item {
+  background: rgba(255,255,255,0.025); border: 1px solid var(--border);
+  border-radius: 10px; padding: 11px 13px; transition: border-color 0.2s;
+}
+.bench-item:hover { border-color: rgba(212,168,67,0.3); }
+.bench-item .bl { font-size: 9.5px; color: var(--muted); margin-bottom: 5px; }
+.bench-item .bv { font-size: 13px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 2px; }
+.bench-item .bv input {
+  background: transparent; border: none; outline: none;
+  color: var(--text); font-size: 13px; font-weight: 600; font-family: 'DM Sans', sans-serif; width: 50px;
+}
+.obj-note { margin-top: 14px; font-size: 10.5px; color: rgba(148,163,184,0.6); line-height: 1.55; font-style: italic; }
+
+/* RESULTS */
+.results-stack { display: flex; flex-direction: column; gap: 10px; }
+
+.metric-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 13px; padding: 15px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: border-color 0.2s, background 0.2s;
+}
+.metric-card:hover { border-color: rgba(255,255,255,0.12); }
+.mc-left .mc-title { font-size: 12.5px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+.mc-left .mc-sub { font-size: 10.5px; color: var(--muted); }
+.mc-val { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; }
+
+.c-gold { color: var(--gold); } .c-teal { color: var(--teal); }
+.c-green { color: var(--green); } .c-rose { color: var(--rose); }
+.c-purple { color: var(--purple); }
+
+/* HIGHLIGHT BOX */
+.highlight-box {
+  border-radius: 14px; padding: 20px 22px; margin-top: 4px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+.highlight-box.gold-bg {
+  background: linear-gradient(135deg, rgba(212,168,67,0.1), rgba(212,168,67,0.04));
+  border: 1px solid rgba(212,168,67,0.22);
+}
+.hl-item .hl-label { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 5px; }
+.hl-item .hl-val { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; color: var(--gold); }
+.hl-item .hl-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+/* INSIGHT BOX */
+.insight-box {
+  background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.18);
+  border-radius: 13px; padding: 16px 18px; margin-top: 10px;
+  font-size: 11.5px; color: rgba(200,230,255,0.8); line-height: 1.65;
+}
+.insight-box strong { color: var(--teal); }
+
+/* INVESTOR CONTEXT */
+.investor-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px;
+}
+.inv-stat {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px; text-align: center;
+}
+.inv-stat .is-val { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.inv-stat .is-label { font-size: 10px; color: var(--muted); line-height: 1.4; }
+
+@media (max-width: 780px) {
+  .layout { grid-template-columns: 1fr; }
+  .investor-row { grid-template-columns: 1fr 1fr; }
+  .highlight-box { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">
+    <span class="badge">Meta Ads Estimator</span>
+    <span class="ticker">KLSE: KYM · 8362</span>
+  </div>
+  <h1>Reach <em>Young Investors.</em><br>Grow Your Shareholder Base.</h1>
+  <p class="subtitle">See how Meta Ads can build KYM's brand among Malaysia's growing retail investor community — benchmarked for financial & corporate content.</p>
+</div>
+
+<div class="layout">
+
+  <!-- LEFT -->
+  <div class="card">
+    <div class="card-label">Campaign Settings</div>
+
+    <div class="toggle-wrap">
+      <button class="toggle-btn active" onclick="setObj('awareness')">Brand Awareness</button>
+      <button class="toggle-btn" onclick="setObj('ir')">Investor Relations</button>
+      <button class="toggle-btn" onclick="setObj('mixed')">Mixed Strategy</button>
+    </div>
+
+    <div class="budget-top">
+      <span class="budget-tag">Monthly Budget</span>
+      <span class="budget-num" id="budgetDisplay">RM5,000 <sub>/mo</sub></span>
+    </div>
+    <input type="range" id="budgetSlider" min="1000" max="50000" step="500" value="5000" oninput="updateCalc()">
+    <div class="ticks"><span>RM1,000</span><span>RM25,500</span><span>RM50,000</span></div>
+
+    <div class="divider"></div>
+
+    <div class="bench-label">Benchmarks · Financial/Corporate Content, Malaysia</div>
+    <div class="bench-grid">
+      <div class="bench-item">
+        <div class="bl">Avg CPM (per 1,000)</div>
+        <div class="bv">RM <input type="number" id="cpm" value="14" step="0.5" min="1" oninput="updateCalc()"></div>
+      </div>
+      <div class="bench-item">
+        <div class="bl">Avg CPC</div>
+        <div class="bv">RM <input type="number" id="cpc" value="2.80" step="0.1" min="0.1" oninput="updateCalc()"></div>
+      </div>
+      <div class="bench-item">
+        <div class="bl">Engagement Rate</div>
+        <div class="bv"><input type="number" id="engRate" value="2.0" step="0.1" min="0.1" oninput="updateCalc()"> %</div>
+      </div>
+      <div class="bench-item">
+        <div class="bl">Profile Visit Rate</div>
+        <div class="bv"><input type="number" id="pvRate" value="18" step="1" min="1" oninput="updateCalc()"> %</div>
+      </div>
+      <div class="bench-item">
+        <div class="bl">Investor Research Rate</div>
+        <div class="bv"><input type="number" id="irRate" value="4" step="0.5" min="0.1" oninput="updateCalc()"> %</div>
+      </div>
+      <div class="bench-item">
+        <div class="bl">Target Age: 21–35 MY</div>
+        <div class="bv" style="color:var(--teal); font-size:11px;">Retail investors</div>
+      </div>
+    </div>
+    <p class="obj-note" id="objNote">↑ Financial content CPMs run higher due to competitive targeting. Investment-intent audiences (Bursa, unit trusts, savings) are tracked separately from general reach.</p>
+  </div>
+
+  <!-- RIGHT -->
+  <div>
+    <div class="results-stack">
+
+      <div class="metric-card">
+        <div class="mc-left">
+          <div class="mc-title">Total Impressions</div>
+          <div class="mc-sub" id="impSub">Based on RM14 CPM · financial content</div>
+        </div>
+        <div class="mc-val c-teal" id="impressions">357,143</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="mc-left">
+          <div class="mc-title">Unique Investors Reached</div>
+          <div class="mc-sub">Estimated unique accounts (÷ 1.5 avg frequency)</div>
+        </div>
+        <div class="mc-val c-gold" id="reach">238,095</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="mc-left">
+          <div class="mc-title">Total Engagements</div>
+          <div class="mc-sub" id="engSub">Likes, saves, shares, comments on content</div>
+        </div>
+        <div class="mc-val c-purple" id="engagements">7,143</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="mc-left">
+          <div class="mc-title">Clicks to Profile / Website</div>
+          <div class="mc-sub" id="clickSub">At RM2.80 CPC · intent-qualified</div>
+        </div>
+        <div class="mc-val c-rose" id="clicks">1,786</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="mc-left">
+          <div class="mc-title">Estimated Investor Profile Visits</div>
+          <div class="mc-sub">Of clickers who visit profile or Bursa/IR page</div>
+        </div>
+        <div class="mc-val c-teal" id="pvVisits">321</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="mc-left">
+          <div class="mc-title">Potential Investor Research Actions</div>
+          <div class="mc-sub">Looked up KYM on Bursa / trading app</div>
+        </div>
+        <div class="mc-val c-green" id="irActions">71</div>
+      </div>
+
+    </div>
+
+    <div class="highlight-box gold-bg" style="margin-top:12px;">
+      <div class="hl-item">
+        <div class="hl-label">Cost Per Investor Reached</div>
+        <div class="hl-val" id="cpir">RM0.021</div>
+        <div class="hl-sub">Per unique person in target audience</div>
+      </div>
+      <div class="hl-item">
+        <div class="hl-label">Cost Per Research Action</div>
+        <div class="hl-val" id="cpra">RM70</div>
+        <div class="hl-sub">Per person who actively looked up KYM</div>
+      </div>
+    </div>
+
+    <div class="investor-row">
+      <div class="inv-stat">
+        <div class="is-val c-teal">3.6M+</div>
+        <div class="is-label">Active CDS accounts in Malaysia (Bursa 2024)</div>
+      </div>
+      <div class="inv-stat">
+        <div class="is-val c-gold">RM 45M</div>
+        <div class="is-label">KYM market cap — significant room for retail investor discovery</div>
+      </div>
+      <div class="inv-stat">
+        <div class="is-val c-green">21–35</div>
+        <div class="is-label">Fastest-growing retail investor age group in MY</div>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <strong>Why this matters for KYM:</strong> Malaysia's retail investor base grew significantly post-2020. Young investors (21–35) on Meta actively follow stock ideas on Instagram and Facebook. A consistent Meta presence positions KYM as <strong>a discoverable, credible brand</strong> — increasing organic share interest, improving liquidity, and building a loyal retail shareholder base over time.
+    </div>
+  </div>
+
+</div>
+
+<!-- FORMULA NOTES -->
+<div style="max-width:1020px; margin: 24px auto 0; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 22px 26px;">
+  <div style="font-size:10px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#64748b; margin-bottom:16px;">Calculation Formulas</div>
+  <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px 24px;">
+    <div style="font-size:11px; color:#94a3b8; line-height:1.7;">
+      <span style="color:#e2e8f0; font-weight:500;">Total Impressions</span><br>
+      = (Budget ÷ CPM) × 1,000
+    </div>
+    <div style="font-size:11px; color:#94a3b8; line-height:1.7;">
+      <span style="color:#e2e8f0; font-weight:500;">Unique Investors Reached</span><br>
+      = Impressions ÷ 1.5 <span style="color:#64748b;">(avg. frequency)</span>
+    </div>
+    <div style="font-size:11px; color:#94a3b8; line-height:1.7;">
+      <span style="color:#e2e8f0; font-weight:500;">Total Engagements</span><br>
+      = Impressions × Engagement Rate %
+    </div>
+    <div style="font-size:11px; color:#94a3b8; line-height:1.7;">
+      <span style="color:#e2e8f0; font-weight:500;">Clicks to Website / Profile</span><br>
+      = Budget ÷ CPC
+    </div>
+    <div style="font-size:11px; color:#94a3b8; line-height:1.7;">
+      <span style="color:#e2e8f0; font-weight:500;">Investor Profile Visits</span><br>
+      = Clicks × Profile Visit Rate %
+    </div>
+    <div style="font-size:11px; color:#94a3b8; line-height:1.7;">
+      <span style="color:#e2e8f0; font-weight:500;">Investor Research Actions</span><br>
+      = Clicks × Investor Research Rate %
+    </div>
+    <div style="font-size:11px; color:#94a3b8; line-height:1.7;">
+      <span style="color:#e2e8f0; font-weight:500;">Cost Per Investor Reached</span><br>
+      = Budget ÷ Unique Investors Reached
+    </div>
+    <div style="font-size:11px; color:#94a3b8; line-height:1.7;">
+      <span style="color:#e2e8f0; font-weight:500;">Cost Per Research Action</span><br>
+      = Budget ÷ Investor Research Actions
+    </div>
+  </div>
+  <div style="margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.05); font-size:10.5px; color:#475569; line-height:1.6;">
+    All figures are projections based on Malaysia B2B financial/corporate content benchmarks. Actual results vary by creative quality, audience targeting, and market conditions. Benchmarks are editable above.
+  </div>
+</div>
+
+<script>
+  const presets = {
+    awareness: { cpm: 14, cpc: 2.80, eng: 2.0, pv: 18, ir: 4, note: 'Brand awareness benchmarks for financial/corporate content in Malaysia. Optimises for maximum unique reach among investing-interest audiences.' },
+    ir:        { cpm: 18, cpc: 2.20, eng: 1.5, pv: 25, ir: 7, note: 'Investor Relations objective targets high-intent users — smaller reach, but stronger research & CDS account activity signal. CPM is higher due to financial targeting.' },
+    mixed:     { cpm: 15, cpc: 2.50, eng: 2.5, pv: 20, ir: 5, note: 'Mixed strategy: broad awareness layer + retargeting engaged users with IR content. Best long-term play for building a retail shareholder community.' }
+  };
+
+  function setObj(obj) {
+    document.querySelectorAll('.toggle-btn').forEach((b, i) => {
+      b.classList.toggle('active', ['awareness','ir','mixed'][i] === obj);
+    });
+    const p = presets[obj];
+    document.getElementById('cpm').value = p.cpm;
+    document.getElementById('cpc').value = p.cpc;
+    document.getElementById('engRate').value = p.eng;
+    document.getElementById('pvRate').value = p.pv;
+    document.getElementById('irRate').value = p.ir;
+    document.getElementById('objNote').textContent = '↑ ' + p.note;
+    updateCalc();
+  }
+
+  function fmt(n) {
+    n = Math.round(n);
+    if (n >= 1000000) return (n / 1000000).toFixed(2) + 'M';
+    return n.toLocaleString('en-MY');
+  }
+
+  function updateCalc() {
+    const budget = parseFloat(document.getElementById('budgetSlider').value) || 0;
+    const cpm    = parseFloat(document.getElementById('cpm').value) || 14;
+    const cpc    = parseFloat(document.getElementById('cpc').value) || 2.8;
+    const eng    = parseFloat(document.getElementById('engRate').value) || 2;
+    const pv     = parseFloat(document.getElementById('pvRate').value) || 18;
+    const ir     = parseFloat(document.getElementById('irRate').value) || 4;
+
+    const slider = document.getElementById('budgetSlider');
+    slider.style.setProperty('--pct', ((budget - 1000) / 49000 * 100) + '%');
+
+    const impressions = (budget / cpm) * 1000;
+    const reach       = impressions / 1.5;
+    const engagements = impressions * (eng / 100);
+    const clicks      = budget / cpc;
+    const pvVisits    = clicks * (pv / 100);
+    const irActions   = clicks * (ir / 100);
+    const cpir        = reach > 0 ? budget / reach : 0;
+    const cpra        = irActions > 0 ? budget / irActions : 0;
+
+    document.getElementById('budgetDisplay').innerHTML = `RM${budget.toLocaleString('en-MY')} <sub>/mo</sub>`;
+    document.getElementById('impressions').textContent = fmt(impressions);
+    document.getElementById('reach').textContent       = fmt(reach);
+    document.getElementById('engagements').textContent = fmt(engagements);
+    document.getElementById('clicks').textContent      = fmt(clicks);
+    document.getElementById('pvVisits').textContent    = fmt(pvVisits);
+    document.getElementById('irActions').textContent   = fmt(irActions);
+    document.getElementById('cpir').textContent        = `RM${cpir.toFixed(3)}`;
+    document.getElementById('cpra').textContent        = `RM${Math.round(cpra).toLocaleString('en-MY')}`;
+    document.getElementById('impSub').textContent      = `Based on RM${cpm} CPM · financial/corporate content`;
+    document.getElementById('clickSub').textContent    = `At RM${cpc} CPC · intent-qualified`;
+    document.getElementById('engSub').textContent      = `At ${eng}% engagement rate`;
+  }
+
+  updateCalc();
+</script>
+</body>
+</html>
